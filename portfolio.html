@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace — Développeuse Web | Portfolio</title>
+  <meta name="description" content="Portfolio de Grace, développeuse web frontend & backend. Projets, compétences et expériences." />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base:    '#0d1117',
+            surface: '#161b22',
+            card:    '#1c232e',
+            line:    '#2a3340',
+            accent:  '#7c5cff',
+            accent2: '#22d3ee',
+            muted:   '#9aa6b2',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background:#0d1117; }
+    ::selection { background:#7c5cff; color:#fff; }
+    /* Halo décoratif */
+    .glow { background: radial-gradient(600px circle at 50% 0%, rgba(124,92,255,.18), transparent 60%); }
+    .card-hover { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); border-color:#7c5cff; box-shadow: 0 14px 40px -12px rgba(124,92,255,.35); }
+    .fade { opacity:0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade.in { opacity:1; transform: none; }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; left:0; bottom:-4px; height:2px; width:0; background:#7c5cff; transition:width .25s ease; }
+    .nav-link:hover::after { width:100%; }
+    .blob { border-radius: 30% 70% 70% 30% / 67% 62% 38% 33%; }
+  </style>
+</head>
+
+<body class="font-sans text-slate-200 antialiased">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-base/80 border-b border-line">
+    <nav class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <a href="#accueil" class="flex items-center gap-2 font-extrabold text-lg tracking-tight">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-accent/15 text-accent font-mono">&lt;/&gt;</span>
+        GRACE<span class="text-accent">DEV</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <li><a href="#accueil"     class="nav-link hover:text-white">Accueil</a></li>
+        <li><a href="#apropos"     class="nav-link hover:text-white">À propos</a></li>
+        <li><a href="#competences" class="nav-link hover:text-white">Compétences</a></li>
+        <li><a href="#experiences" class="nav-link hover:text-white">Expériences</a></li>
+        <li><a href="#projets"     class="nav-link hover:text-white">Projets</a></li>
+      </ul>
+      <a href="#contact" class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/90 transition">
+        Me contacter
+      </a>
+    </nav>
+  </header>
+
+  <main class="overflow-x-hidden">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="accueil" class="glow">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade">
+          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-accent2 mb-6">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            Disponible pour des opportunités
+          </span>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight text-white">
+            Bonjour, je suis<br />
+            <span class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Grace</span>
+          </h1>
+          <p class="mt-5 text-base md:text-lg text-muted max-w-md leading-relaxed">
+            Développeuse web <strong class="text-slate-200">frontend &amp; backend</strong> junior.
+            Je conçois des interfaces propres et des applications fonctionnelles avec React, TypeScript et Node.js.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#projets" class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent/90 transition">
+              Voir mes projets
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-slate-200 hover:border-accent transition">
+              Me contacter
+            </a>
+          </div>
+          <!-- Réseaux -->
+          <div class="mt-8 flex items-center gap-5 text-muted">
+            <a href="#" aria-label="GitHub" class="hover:text-white transition" title="Remplacez par votre lien GitHub">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="hover:text-white transition" title="Remplacez par votre lien LinkedIn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a>
+            <a href="mailto:exemple@email.com" aria-label="Email" class="hover:text-white transition" title="Remplacez par votre email">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="fade flex justify-center md:justify-end">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-tr from-accent/30 to-accent2/30 blob blur-2xl"></div>
+            <img src="./src/assets/IMG-20250623-WA0007.jpg" alt="Portrait de Grace"
+                 onerror="this.onerror=null;this.src='https://placehold.co/320x320/1c232e/7c5cff?text=Grace';"
+                 class="relative w-64 h-64 md:w-80 md:h-80 object-cover blob border-4 border-line shadow-2xl" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section id="apropos" class="bg-surface border-y border-line">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-20">
+        <p class="text-accent font-mono text-sm mb-2 fade">// à propos</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-12 fade">Qui suis-je&nbsp;?</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="fade card-hover rounded-2xl border border-line bg-card p-6">
+            <div class="w-11 h-11 grid place-items-center rounded-xl bg-accent/15 text-accent mb-4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-2">Développement Frontend</h3>
+            <p class="text-sm text-muted leading-relaxed">Je construis des interfaces réactives et accessibles avec React, TypeScript et Tailwind CSS.</p>
+          </article>
+
+          <article class="fade card-hover rounded-2xl border border-line bg-card p-6">
+            <div class="w-11 h-11 grid place-items-center rounded-xl bg-accent/15 text-accent mb-4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-2">Développement Backend</h3>
+            <p class="text-sm text-muted leading-relaxed">Je développe la logique serveur et la gestion de données avec Node.js, PHP et des bases de données relationnelles.</p>
+          </article>
+
+          <article class="fade card-hover rounded-2xl border border-line bg-card p-6">
+            <div class="w-11 h-11 grid place-items-center rounded-xl bg-accent/15 text-accent mb-4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <h3 class="font-bold text-lg text-white mb-2">Conception d'interfaces</h3>
+            <p class="text-sm text-muted leading-relaxed">Je transforme des maquettes en interfaces soignées, responsive et centrées sur l'expérience utilisateur.</p>
+          </article>
+        </div>
+
+        <p class="mt-10 max-w-3xl text-muted leading-relaxed fade">
+          Actuellement développeuse stagiaire chez <strong class="text-slate-200">NOVEK&nbsp;AI</strong>, je me forme en continu
+          sur l'écosystème JavaScript moderne. Curieuse et rigoureuse, j'aime résoudre des problèmes concrets et livrer un code lisible et maintenable.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== COMPÉTENCES ===================== -->
+    <section id="competences">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-20">
+        <p class="text-accent font-mono text-sm mb-2 fade">// compétences</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-12 fade">Stack technique</h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <!-- chaque compétence -->
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-accent2">H5</span>
+            <span class="font-semibold text-sm">HTML5</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-accent2">C3</span>
+            <span class="font-semibold text-sm">CSS3</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-yellow-400">JS</span>
+            <span class="font-semibold text-sm">JavaScript</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-blue-400">TS</span>
+            <span class="font-semibold text-sm">TypeScript</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-cyan-400">⚛</span>
+            <span class="font-semibold text-sm">React</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-white">N</span>
+            <span class="font-semibold text-sm">Next.js</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-green-500">⬢</span>
+            <span class="font-semibold text-sm">Node.js</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-cyan-400">≈</span>
+            <span class="font-semibold text-sm">Tailwind CSS</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-indigo-300">▲</span>
+            <span class="font-semibold text-sm">Prisma</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-violet-300">P</span>
+            <span class="font-semibold text-sm">PHP</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-sky-300">⛁</span>
+            <span class="font-semibold text-sm">MySQL</span>
+          </div>
+          <div class="fade card-hover flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-4">
+            <span class="text-xl font-mono font-bold text-orange-400">⎇</span>
+            <span class="font-semibold text-sm">Git / GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPÉRIENCES ===================== -->
+    <section id="experiences" class="bg-surface border-y border-line">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-20">
+        <p class="text-accent font-mono text-sm mb-2 fade">// parcours</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-12 fade">Expériences</h2>
+
+        <div class="relative border-l-2 border-line ml-3 space-y-10">
+          <!-- exp NOVEK AI -->
+          <div class="fade relative pl-8">
+            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent ring-4 ring-surface"></span>
+            <div class="rounded-2xl border border-line bg-card p-6 card-hover">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Développeuse Web — Stagiaire</h3>
+                <span class="text-xs font-mono text-accent2 bg-accent2/10 px-2 py-1 rounded">Mars 2026 — Présent</span>
+              </div>
+              <p class="text-sm font-semibold text-accent mb-3">NOVEK AI</p>
+              <ul class="text-sm text-muted space-y-1 list-disc list-inside">
+                <li>Formation et montée en compétences sur React et TypeScript.</li>
+                <li>Développement de composants d'interface réutilisables.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- exp GETECH -->
+          <div class="fade relative pl-8">
+            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-line ring-4 ring-surface"></span>
+            <div class="rounded-2xl border border-line bg-card p-6 card-hover">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-lg font-bold text-white">Développeuse — Stagiaire</h3>
+                <span class="text-xs font-mono text-muted bg-line/40 px-2 py-1 rounded">Mars 2025 — Juin 2025</span>
+              </div>
+              <p class="text-sm font-semibold text-accent mb-3">GETECH</p>
+              <ul class="text-sm text-muted space-y-1 list-disc list-inside">
+                <li>Réalisation de projets web en JavaScript, PHP et MySQL.</li>
+                <li>Participation au développement d'applications de gestion.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJETS ===================== -->
+    <section id="projets">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-20">
+        <p class="text-accent font-mono text-sm mb-2 fade">// réalisations</p>
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white fade">Mes projets</h2>
+          <p class="text-sm text-muted fade max-w-sm">Une sélection de projets réalisés durant ma formation et mes stages.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Projet 1 : CAN -->
+          <article class="fade card-hover group rounded-2xl border border-line bg-card overflow-hidden flex flex-col">
+            <div class="relative h-44 overflow-hidden">
+              <img src="./src/assets/projects/1.png" alt="Aperçu du projet CAN"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x360/1c232e/7c5cff?text=CAN';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="font-bold text-lg text-white mb-1">Gestion de la CAN</h3>
+              <p class="text-sm text-muted leading-relaxed flex-1">Application de gestion d'une compétition&nbsp;: ajout d'équipes, création et modification de matchs, mise à jour des scores.</p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">PHP</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">HTML</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">JavaScript</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">CSS</span>
+              </div>
+              <div class="flex items-center gap-3 pt-1 border-t border-line mt-auto pt-4">
+                <a href="#" title="Remplacez par votre lien GitHub" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-accent transition">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a href="#" title="Remplacez par le lien de démonstration" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-accent transition">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  Démo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 2 : Gestion de stock -->
+          <article class="fade card-hover group rounded-2xl border border-line bg-card overflow-hidden flex flex-col">
+            <div class="relative h-44 overflow-hidden">
+              <img src="./src/assets/projects/2.png" alt="Aperçu du projet Gestion de stock"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x360/1c232e/22d3ee?text=Stock';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="font-bold text-lg text-white mb-1">Gestion de stock</h3>
+              <p class="text-sm text-muted leading-relaxed flex-1">Application de suivi des entrées et sorties de marchandises, avec gestion des produits et historique des mouvements.</p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">PHP</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">HTML</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">JavaScript</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">MySQL</span>
+              </div>
+              <div class="flex items-center gap-3 border-t border-line mt-auto pt-4">
+                <a href="#" title="Remplacez par votre lien GitHub" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-accent transition">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a href="#" title="Remplacez par le lien de démonstration" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-accent transition">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  Démo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 3 : Portfolio -->
+          <article class="fade card-hover group rounded-2xl border border-line bg-card overflow-hidden flex flex-col">
+            <div class="relative h-44 overflow-hidden">
+              <img src="./src/assets/projects/3.png" alt="Aperçu du portfolio"
+                   onerror="this.onerror=null;this.src='https://placehold.co/600x360/1c232e/7c5cff?text=Portfolio';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="font-bold text-lg text-white mb-1">Portfolio personnel</h3>
+              <p class="text-sm text-muted leading-relaxed flex-1">Site vitrine présentant mon parcours, mes compétences et mes projets, conçu en React avec une interface responsive.</p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">React</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">TypeScript</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">Tailwind</span>
+                <span class="text-xs font-mono rounded-full bg-accent/10 text-accent px-2.5 py-1">Vite</span>
+              </div>
+              <div class="flex items-center gap-3 border-t border-line mt-auto pt-4">
+                <a href="#" title="Remplacez par votre lien GitHub" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-accent transition">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a href="#" title="Remplacez par le lien en ligne" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-200 hover:text-accent transition">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  Démo
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="mt-8 text-center text-xs text-muted fade">
+          Astuce&nbsp;: remplacez les liens «&nbsp;Code&nbsp;» et «&nbsp;Démo&nbsp;» par vos vraies URL GitHub et démonstrations en ligne.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="bg-surface border-t border-line">
+      <div class="max-w-3xl mx-auto px-5 md:px-8 py-20 text-center">
+        <p class="text-accent font-mono text-sm mb-2 fade">// contact</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 fade">Travaillons ensemble</h2>
+        <p class="text-muted max-w-xl mx-auto mb-8 fade">
+          Vous avez un projet, un stage ou une opportunité&nbsp;? Je serais ravie d'échanger. N'hésitez pas à me contacter.
+        </p>
+        <a href="mailto:exemple@email.com"
+           class="fade inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-accent/90 transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Envoyez-moi un email
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-base border-t border-line">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <a href="#accueil" class="flex items-center gap-2 font-extrabold">
+          <span class="grid place-items-center w-7 h-7 rounded-lg bg-accent/15 text-accent font-mono text-sm">&lt;/&gt;</span>
+          GRACE<span class="text-accent">DEV</span>
+        </a>
+        <p class="text-xs text-muted">© <span id="year"></span> Grace — Tous droits réservés.</p>
+        <div class="flex items-center gap-4 text-muted">
+          <a href="#" aria-label="GitHub" class="hover:text-white transition" title="Lien GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-white transition" title="Lien LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Apparition au défilement
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

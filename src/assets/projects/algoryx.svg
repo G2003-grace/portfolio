@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'Plus Jakarta Sans', system-ui, sans-serif">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="95%" r="95%">
+      <stop offset="0%" stop-color="#0e3a78"/>
+      <stop offset="45%" stop-color="#0a1f4a"/>
+      <stop offset="100%" stop-color="#050b1c"/>
+    </radialGradient>
+    <radialGradient id="globe" cx="50%" cy="100%" r="70%">
+      <stop offset="0%" stop-color="#1f7ad1"/>
+      <stop offset="60%" stop-color="#0c2c5e"/>
+      <stop offset="100%" stop-color="#071637"/>
+    </radialGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#sky)"/>
+
+  <!-- globe en bas -->
+  <circle cx="600" cy="780" r="420" fill="url(#globe)"/>
+  <ellipse cx="600" cy="780" rx="420" ry="420" fill="none" stroke="#2f8fe0" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- lueurs orangées (villes) -->
+  <g fill="#f6a52b" opacity="0.85">
+    <circle cx="430" cy="430" r="2.5"/><circle cx="500" cy="470" r="2"/><circle cx="560" cy="440" r="3"/>
+    <circle cx="640" cy="455" r="2.5"/><circle cx="710" cy="430" r="2"/><circle cx="760" cy="470" r="2.5"/>
+    <circle cx="540" cy="500" r="2"/><circle cx="660" cy="500" r="2"/><circle cx="600" cy="420" r="2"/>
+    <circle cx="480" cy="420" r="2"/><circle cx="720" cy="480" r="2"/>
+  </g>
+
+  <!-- réseau de noeuds bleus -->
+  <g stroke="#3b9ae6" stroke-opacity="0.5" stroke-width="1.5">
+    <line x1="120" y1="120" x2="300" y2="240"/>
+    <line x1="300" y1="240" x2="220" y2="380"/>
+    <line x1="1080" y1="120" x2="900" y2="250"/>
+    <line x1="900" y1="250" x2="1000" y2="400"/>
+    <line x1="160" y1="300" x2="60" y2="430"/>
+  </g>
+  <g fill="#5bb6ff">
+    <circle cx="120" cy="120" r="4"/><circle cx="300" cy="240" r="4"/><circle cx="220" cy="380" r="4"/>
+    <circle cx="1080" cy="120" r="4"/><circle cx="900" cy="250" r="4"/><circle cx="1000" cy="400" r="4"/>
+    <circle cx="160" cy="300" r="3"/><circle cx="60" cy="430" r="3"/><circle cx="780" cy="90" r="3"/>
+  </g>
+
+  <!-- logo -->
+  <text x="70" y="48" fill="#ffffff" font-size="22" font-weight="800" letter-spacing="3">▲ ALGORYX</text>
+  <text x="96" y="66" fill="#9bb7e0" font-size="10" font-weight="600" letter-spacing="4">TECHNOLOGIE</text>
+
+  <!-- nav -->
+  <g fill="#e8eefc" font-size="15" font-weight="600">
+    <text x="470" y="44">Expertises ▾</text>
+    <text x="620" y="44">À propos</text>
+    <text x="730" y="44">Blog</text>
+    <text x="800" y="44">Contact</text>
+  </g>
+  <rect x="980" y="22" width="170" height="40" rx="20" fill="url(#btn)"/>
+  <text x="1065" y="48" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Audit gratuit →</text>
+
+  <!-- titre -->
+  <text x="600" y="430" text-anchor="middle" fill="#ffffff" font-size="150" font-weight="800" letter-spacing="4">TRANSFORMER</text>
+
+  <!-- accroche -->
+  <text x="600" y="500" text-anchor="middle" fill="#c9d8f2" font-size="20" font-weight="500">Cloud · Cybersécurité · IAM · IA · Blockchain · IoT · Formation</text>
+</svg>
